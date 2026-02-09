@@ -1,0 +1,36 @@
+services:
+  pwpush:
+    image: docker.io/pglombardo/pwpush:latest
+    container_name: pwpush-eu
+    restart: unless-stopped
+    env_file:
+      - .env
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - proxy_network
+      - postgres_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5100/up"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+networks:
+  proxy_network:
+    external: true
+  postgres_network:
+    external: true
