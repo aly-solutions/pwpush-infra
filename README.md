@@ -2,6 +2,8 @@
 
 Compose templates for Password Pusher service.
 
+The pinned 2.12.0 deployment remains anonymous and text-only, with logins and signups disabled. Preserve the existing `DATABASE_URL`, `PWPUSH_MASTER_KEY` and `SECRET_KEY_BASE`; replacing encryption keys makes existing pushes unreadable.
+
 ## Server path
 
 - `/home/ahaly/pwpush`
@@ -14,6 +16,6 @@ Compose templates for Password Pusher service.
 
 ```bash
 cp .env.example .env
-docker compose config
+docker compose config --quiet
 docker compose up -d
 ```

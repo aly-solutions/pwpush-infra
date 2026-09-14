@@ -1,10 +1,20 @@
 services:
   pwpush:
-    image: docker.io/pglombardo/pwpush:latest
+    image: docker.io/pglombardo/pwpush:2.12.0
     container_name: pwpush-eu
     restart: unless-stopped
     env_file:
       - .env
+    # Preserve this deployment's pre-2.0 anonymous, text-only behavior.
+    environment:
+      PWP__ALLOW_ANONYMOUS: "true"
+      PWP__DISABLE_LOGINS: "true"
+      PWP__DISABLE_SIGNUPS: "true"
+      PWP__ENABLE_URL_PUSHES: "false"
+      PWP__ENABLE_FILE_PUSHES: "false"
+      PWP__ENABLE_QR_PUSHES: "false"
+      PWP__PW__RETRIEVAL_STEP_DEFAULT: "false"
+      PWP__SHOW_GDPR_CONSENT_BANNER: "true"
     tmpfs:
       - /tmp
     cap_drop:
